@@ -17,7 +17,7 @@ namespace dnd_web_app
     }
     class ConsoleUI
     {
-        private Compaing _compaing = new Compaing();
+        private Campaing _compaing = new Campaing();
 
         public void Run()
         {
@@ -27,7 +27,7 @@ namespace dnd_web_app
             switch (input)
             {
                 case 1:
-                    _compaing = SaveManeger.LoadCompaing("filePathCompaing");
+                    _compaing = SaveManager.LoadCompaing("filePathCompaing");
                     MainMenu();
                     break;
                 case 2:
@@ -55,7 +55,7 @@ namespace dnd_web_app
                         StoryMenu();
                         break;
                     case 2:
-                        SaveManeger.SaveCompaing(_compaing, "filePathCompaing");
+                        SaveManager.SaveCompaing(_compaing, "filePathCompaing");
                         break;
                     case 3:
                         _compaing.Characters.Add(CreateCharacter());
@@ -289,7 +289,7 @@ namespace dnd_web_app
                 string title = ReadNotEmptyString();
                 Console.Write("Введите содержание графа: ");
                 string content = ReadNotEmptyString();
-                StoryGraf storyGraf = new StoryGraf(title, content);
+                StoryGraph storyGraf = new StoryGraph(title, content);
                 _compaing.StoryGrafManager.AddStoryGraf(storyGraf);
                 Console.WriteLine("Граф успешно создан!");
                 Console.WriteLine("Нажмите на любую клавишу чтобы продолжить");
@@ -307,8 +307,8 @@ namespace dnd_web_app
                     Console.WriteLine("Id: " + _compaing.StoryGrafManager.StoryGrafs[i].Id);
                     Console.WriteLine("Следующие графы:");
 
-                    List<StoryGraf> nextGraphs = _compaing.StoryGrafManager.StoryGrafs.FindAll(g => _compaing.StoryGrafManager.StoryGrafs[i].NextsGraphs.Contains(g.Id));
-                    foreach (StoryGraf graph in nextGraphs)
+                    List<StoryGraph> nextGraphs = _compaing.StoryGrafManager.StoryGrafs.FindAll(g => _compaing.StoryGrafManager.StoryGrafs[i].NextsGraphs.Contains(g.Id));
+                    foreach (StoryGraph graph in nextGraphs)
                     {
                         Console.WriteLine(graph.Title);
                     }
@@ -591,22 +591,22 @@ namespace dnd_web_app
         }
     }
 
-    class Compaing
+    class Campaing
     {
         public List<Character> Characters { get; private set; } = new();
-        public StoryGrafManager StoryGrafManager { get; private set; } = new();
+        public StoryGraphManager StoryGrafManager { get; private set; } = new();
 
         [JsonConstructor]
-        public Compaing(List<Character> characters, StoryGrafManager storyGrafManager)
+        public Campaing(List<Character> characters, StoryGraphManager storyGrafManager)
         {
             Characters = characters;
             StoryGrafManager = storyGrafManager;
         }
 
-        public Compaing()
+        public Campaing()
         {
             Characters = new List<Character>();
-            StoryGrafManager = new StoryGrafManager();
+            StoryGrafManager = new StoryGraphManager();
         }
     }
 
@@ -751,7 +751,7 @@ namespace dnd_web_app
         }
     }
 
-    class StoryGraf
+    class StoryGraph
     {
         public long Id { get; private set; }
         public string Title { get; private set; }
@@ -761,7 +761,7 @@ namespace dnd_web_app
         private static Random _random = new Random();
 
         [JsonConstructor]
-        public StoryGraf(long id, string title, string content, List<long> nextsGraphs)
+        public StoryGraph(long id, string title, string content, List<long> nextsGraphs)
         {
             Id = id;
             Title = title;
@@ -769,7 +769,7 @@ namespace dnd_web_app
             NextsGraphs = nextsGraphs;
         }
 
-        public StoryGraf(string title, string content)
+        public StoryGraph(string title, string content)
         {
             Id = CreateId();
             Title = title;
@@ -818,23 +818,23 @@ namespace dnd_web_app
         }
     }
 
-    class StoryGrafManager
+    class StoryGraphManager
     {
-        public List<StoryGraf> StoryGrafs { get; private set; } = new List<StoryGraf>();
+        public List<StoryGraph> StoryGrafs { get; private set; } = new List<StoryGraph>();
 
 
-        public StoryGrafManager()
+        public StoryGraphManager()
         {
-            StoryGrafs = new List<StoryGraf>();
+            StoryGrafs = new List<StoryGraph>();
         }
 
         [JsonConstructor]
-        public StoryGrafManager(List<StoryGraf> storyGrafs)
+        public StoryGraphManager(List<StoryGraph> storyGrafs)
         {
             StoryGrafs = storyGrafs;
         }
 
-        public void AddStoryGraf(StoryGraf storyGraf)
+        public void AddStoryGraf(StoryGraph storyGraf)
         {
             //Интерфейс вызывает метод AddStoryGraf, передавая ему объект StoryGraf который уже создан.
             StoryGrafs.Add(storyGraf);
@@ -865,9 +865,9 @@ namespace dnd_web_app
             }
         }
     }
-    class SaveManeger
+    class SaveManager
     {
-        public static void SaveCompaing(Compaing compaing, string filePathCompaing)
+        public static void SaveCompaing(Campaing compaing, string filePathCompaing)
         {
             var options = new JsonSerializerOptions
             {
@@ -879,12 +879,12 @@ namespace dnd_web_app
             File.WriteAllText(filePathCompaing, json);
         }
 
-        public static Compaing LoadCompaing(string filePathCompaing)
+        public static Campaing LoadCompaing(string filePathCompaing)
         {
             if (File.Exists(filePathCompaing))
             {
                 string json = File.ReadAllText(filePathCompaing);
-                Compaing compaing = JsonSerializer.Deserialize<Compaing>(json);
+                Campaing compaing = JsonSerializer.Deserialize<Campaing>(json);
                 if (compaing == null)
                 {
                     Console.WriteLine("Файл пуст");
