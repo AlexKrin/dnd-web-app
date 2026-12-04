@@ -1,5 +1,5 @@
 ﻿using dnd_web_app.Models;
-using dnd_web_app.Servicse;
+using dnd_web_app.Services;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,7 +8,7 @@ namespace dnd_web_app.UI
 {
     internal class ConsoleUI
     {
-        private Campaing _compaing = new Campaing();
+        private Campaign _compaing = new Campaign();
 
         public void Run()
         {
@@ -18,7 +18,7 @@ namespace dnd_web_app.UI
             switch (input)
             {
                 case 1:
-                    _compaing = SaveManager.LoadCompaing("filePathCompaing");
+                    _compaing = SaveManager.LoadCampaign("filePathCompaing");
                     MainMenu();
                     break;
                 case 2:
@@ -46,7 +46,7 @@ namespace dnd_web_app.UI
                         StoryMenu();
                         break;
                     case 2:
-                        SaveManager.SaveCompaing(_compaing, "filePathCompaing");
+                        SaveManager.SaveCampaign(_compaing, "filePathCompaing");
                         break;
                     case 3:
                         _compaing.Characters.Add(CreateCharacter());

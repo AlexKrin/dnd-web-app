@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-namespace dnd_web_app.Servicse
+namespace dnd_web_app.Services
 {
     internal class SaveManager
     {
-        public static void SaveCompaing(Campaing compaing, string filePathCompaing)
+        public static void SaveCampaign(Campaign compaing, string filePathCompaing)
         {
             var options = new JsonSerializerOptions
             {
@@ -20,12 +20,12 @@ namespace dnd_web_app.Servicse
             File.WriteAllText(filePathCompaing, json);
         }
 
-        public static Campaing LoadCompaing(string filePathCompaing)
+        public static Campaign LoadCampaign(string filePathCompaing)
         {
             if (File.Exists(filePathCompaing))
             {
                 string json = File.ReadAllText(filePathCompaing);
-                Campaing compaing = JsonSerializer.Deserialize<Campaing>(json);
+                Campaign compaing = JsonSerializer.Deserialize<Campaign>(json);
                 if (compaing == null)
                 {
                     Console.WriteLine("Файл пуст");

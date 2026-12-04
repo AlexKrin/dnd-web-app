@@ -2,22 +2,22 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json.Serialization;
-using dnd_web_app.Servicse;
+using dnd_web_app.Services;
 namespace dnd_web_app.Models
 {
-    internal class Campaing
+    internal class Campaign
     {
         public List<Character> Characters { get; private set; } = new();
         public StoryGraphManager StoryGrafManager { get; private set; } = new();
 
         [JsonConstructor]
-        public Campaing(List<Character> characters, StoryGraphManager storyGrafManager)
+        public Campaign(List<Character> characters, StoryGraphManager storyGrafManager)
         {
             Characters = characters;
             StoryGrafManager = storyGrafManager;
         }
 
-        public Campaing()
+        public Campaign()
         {
             Characters = new List<Character>();
             StoryGrafManager = new StoryGraphManager();

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json.Serialization;
 
-namespace dnd_web_app.Servicse
+namespace dnd_web_app.Services
 {
     class StoryGraphManager
     {
