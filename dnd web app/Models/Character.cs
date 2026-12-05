@@ -36,6 +36,8 @@ namespace dnd_web_app.Models
         public int Charisma { get; private set; }
         public bool CharismaSavingThrow { get; private set; }
 
+        public Guid? CharacterId { get; private set; }
+
         public List<string> AdditionalInformation { get; private set; } = new();
 
         [JsonConstructor]
@@ -65,7 +67,7 @@ namespace dnd_web_app.Models
             WisdomSavingThrow = wisdomSavingThrow;
             CharismaSavingThrow = charismaSavingThrow;
             AdditionalInformation = additionalInformation;
-
+            CharacterId = Guid.NewGuid();
         }
 
         public int GetModifier(int abilityScore)
