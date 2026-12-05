@@ -541,7 +541,7 @@ namespace dnd_web_app.UI
                 List<string> additionalInformation = new List<string>();
                 string addinput = Console.ReadLine();
                 additionalInformation.Add(addinput);
-                if (additionalInformation[1] == "")
+                if (additionalInformation[0].Count()== 0)
                 {
                     return additionalInformation;
                 }
