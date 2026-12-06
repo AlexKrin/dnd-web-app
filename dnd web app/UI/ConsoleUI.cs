@@ -476,6 +476,12 @@ namespace dnd_web_app.UI
 
             int input = ReadInt(1, 2);
 
+            bool strongSavingThrow = false;
+            bool dexteritySavingThrow = false;
+            bool physiqueSavingThrow = false;
+            bool intelligenceSavingThrow = false;
+            bool wisdomSavingThrow = false;
+            bool charismaSavingThrow = false;
 
             switch (input)
             {
@@ -484,13 +490,6 @@ namespace dnd_web_app.UI
                     Console.Write("1 Сила\n2 Ловкость\n3 Телосложение\n4 Интеллект\n5 Мудрость\n6 Харизма\n");
                     Console.WriteLine("Введите цифры подряд. После ввода нажмите Enter");
                     string savingThrowsInput = ReadNotEmptyString();
-
-                    bool strongSavingThrow = false;
-                    bool dexteritySavingThrow = false;
-                    bool physiqueSavingThrow = false;
-                    bool intelligenceSavingThrow = false;
-                    bool wisdomSavingThrow = false;
-                    bool charismaSavingThrow = false;
 
                     for (int i = 0; i < savingThrowsInput.Length; i++)
                     {
@@ -524,12 +523,13 @@ namespace dnd_web_app.UI
                     Console.WriteLine("Нажмите на любую клавишу чтобы продолжить");
                     Console.ReadKey();
                     return new Character(name, type, size, danger, armorClass, health, proficiencyBonus, strong, dexterity, physique, intelligence, wisdom, charisma, AdditionalInformation(),
-                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow);
+                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow, Guid.NewGuid());
                 case 2:
                     Console.WriteLine("Персонаж не владеет спас бросками");
                     Console.WriteLine("Нажмите на любую клавишу чтобы продолжить");
                     Console.ReadKey();
-                    return new Character(name, type, size, danger, armorClass, health, proficiencyBonus, strong, dexterity, physique, intelligence, wisdom, charisma, AdditionalInformation());
+                    return new Character(name, type, size, danger, armorClass, health, proficiencyBonus, strong, dexterity, physique, intelligence, wisdom, charisma, AdditionalInformation(),
+                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow, Guid.NewGuid());
                 default:
                     Console.WriteLine("Невозможрое событие");
                     Console.ReadKey();
@@ -541,7 +541,7 @@ namespace dnd_web_app.UI
                 List<string> additionalInformation = new List<string>();
                 string addinput = Console.ReadLine();
                 additionalInformation.Add(addinput);
-                if (additionalInformation[0].Count()== 0)
+                if (additionalInformation[0].Count() == 0)
                 {
                     return additionalInformation;
                 }
