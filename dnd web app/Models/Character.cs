@@ -43,7 +43,7 @@ namespace dnd_web_app.Models
         [JsonConstructor]
         public Character(string name, string type, string size, int danger, int armorClass, int health, int proficiencyBonus,
                 int strong, int dexterity, int physique, int intelligence, int wisdom, int charisma, List<string> additionalInformation,
-                bool strongSavingThrow = false, bool dexteritySavingThrow = false, bool physiqueSavingThrow = false, bool intelligenceSavingThrow = false, bool wisdomSavingThrow = false, bool charismaSavingThrow = false, Guid? guid = null)
+                bool strongSavingThrow = false, bool dexteritySavingThrow = false, bool physiqueSavingThrow = false, bool intelligenceSavingThrow = false, bool wisdomSavingThrow = false, bool charismaSavingThrow = false, Guid? characterId = null)
 
         {
             Name = name;
@@ -68,10 +68,14 @@ namespace dnd_web_app.Models
             CharismaSavingThrow = charismaSavingThrow;
             AdditionalInformation = additionalInformation;
 
-            if (guid == null)
+            if (characterId == null)
             {
-                guid = Guid.NewGuid();
-                CharacterId = guid;
+                characterId = Guid.NewGuid();
+                CharacterId = characterId;
+            }
+            else
+            {
+                CharacterId = characterId;
             }
         }
 
