@@ -523,13 +523,13 @@ namespace dnd_web_app.UI
                     Console.WriteLine("Нажмите на любую клавишу чтобы продолжить");
                     Console.ReadKey();
                     return new Character(name, type, size, danger, armorClass, health, proficiencyBonus, strong, dexterity, physique, intelligence, wisdom, charisma, AdditionalInformation(),
-                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow, Guid.NewGuid());
+                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow, null);
                 case 2:
                     Console.WriteLine("Персонаж не владеет спас бросками");
                     Console.WriteLine("Нажмите на любую клавишу чтобы продолжить");
                     Console.ReadKey();
                     return new Character(name, type, size, danger, armorClass, health, proficiencyBonus, strong, dexterity, physique, intelligence, wisdom, charisma, AdditionalInformation(),
-                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow, Guid.NewGuid());
+                    strongSavingThrow, dexteritySavingThrow, physiqueSavingThrow, intelligenceSavingThrow, wisdomSavingThrow, charismaSavingThrow, null);
                 default:
                     Console.WriteLine("Невозможрое событие");
                     Console.ReadKey();
