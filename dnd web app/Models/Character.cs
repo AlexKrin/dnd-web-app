@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json.Serialization;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("DndApp.Tests")]
 
 namespace dnd_web_app.Models
 {
@@ -74,7 +77,7 @@ namespace dnd_web_app.Models
                 CharacterId = characterId;
             }
             else
-            {
+            {   
                 CharacterId = characterId;
             }
         }
