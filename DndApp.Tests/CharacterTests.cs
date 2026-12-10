@@ -1,4 +1,5 @@
 ﻿using dnd_web_app.Models;
+using System.Runtime.InteropServices;
 
 namespace DndApp.Tests
 {
@@ -19,5 +20,15 @@ namespace DndApp.Tests
             Character character2 = new Character("John Doe", "Human", "Medium", 2, 2, 120, 4, 7, 15, 10, 10, 11, 10, new List<string>());
             Assert.NotEqual(character1.CharacterId, character2.CharacterId);
         }
+
+        [Fact]
+        public void PreservingTheCharacterIDUponCreationAlongWithTheID()
+        {
+            Guid? guid = Guid.NewGuid();
+            Character character = new Character("John Doe", "Human", "Medium", 5, 15, 100, 2, 10, 10, 10, 10, 10, 10, new List<string>(), false, false, false, false, false, false, guid);
+            Assert.Equal(character.CharacterId, guid);
+        }
+
+
     }
 }
