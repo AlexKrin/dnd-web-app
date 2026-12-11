@@ -1,8 +1,11 @@
 ﻿using dnd_web_app.Models;
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
+
+[assembly: InternalsVisibleTo("DndApp.Tests")]
 
 namespace dnd_web_app.Services
 {

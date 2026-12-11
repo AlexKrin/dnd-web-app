@@ -1,5 +1,6 @@
 ﻿using dnd_web_app.Models;
 using System.Runtime.InteropServices;
+using dnd_web_app.Services;
 
 namespace DndApp.Tests
 {
@@ -29,6 +30,18 @@ namespace DndApp.Tests
             Assert.Equal(character.CharacterId, guid);
         }
 
+        [Fact]
+        public void ChangesToCharacterIDAfterSaving()
+        {
+            Character character = new Character("John Doe", "Human", "Medium", 5, 15, 100, 2, 10, 10, 10, 10, 10, 10, new List<string>());
+            Campaign campaignOut = new Campaign();
 
+            campaignOut.Characters.Add(character);
+            SaveManager.SaveCampaign(campaignOut, "filePathCompaingTests");
+            Campaign campaignIn = new Campaign();
+            campaignIn = SaveManager.LoadCampaign("filePathCompaingTests");
+
+            Assert.Equal(character.CharacterId, campaignIn.Characters[0].CharacterId);
+        }
     }
 }

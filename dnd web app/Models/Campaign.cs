@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json.Serialization;
 using dnd_web_app.Services;
+
+[assembly: InternalsVisibleTo("DndApp.Tests")]
+
 namespace dnd_web_app.Models
 {
     internal class Campaign
