@@ -580,5 +580,21 @@ namespace dnd_web_app.UI
                     return ConfirmationOfDeletion(index, delineonObjekt);
             }
         }
+
+        private Campaign LoadCampaign(string filePath)
+        {
+            Campaign? campaign = SaveManager.LoadCampaign(filePath);
+
+            if (campaign == null)
+            {
+                Console.WriteLine("Файл пуст");
+                Console.ReadKey();
+                return new Campaign();
+            }
+            else
+            {
+                return campaign;
+            }
+        }
     }
 }

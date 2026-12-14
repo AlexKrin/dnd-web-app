@@ -36,6 +36,8 @@ namespace DndApp.Tests
             Character character = new Character("John Doe", "Human", "Medium", 5, 15, 100, 2, 10, 10, 10, 10, 10, 10, new List<string>());
             Campaign campaignOut = new Campaign();
 
+            File.Delete("filePathCompaingTests");
+
             campaignOut.Characters.Add(character);
             SaveManager.SaveCampaign(campaignOut, "filePathCompaingTests");
             Campaign campaignIn = new Campaign();
