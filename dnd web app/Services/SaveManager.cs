@@ -18,7 +18,6 @@ namespace dnd_web_app.Services
                 WriteIndented = true
             };
             string json = JsonSerializer.Serialize(compaing);
-            Console.WriteLine(json);
             File.WriteAllText(filePathCompaing, json);
         }
 

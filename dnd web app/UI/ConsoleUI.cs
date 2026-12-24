@@ -18,7 +18,7 @@ namespace dnd_web_app.UI
             switch (input)
             {
                 case 1:
-                    _compaing = SaveManager.LoadCampaign("filePathCompaing");
+                    _compaing = LoadCampaign("filePathCompaing");
                     MainMenu();
                     break;
                 case 2:
