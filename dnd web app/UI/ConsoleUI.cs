@@ -19,6 +19,7 @@ namespace dnd_web_app.UI
             {
                 case 1:
                     _compaing = LoadCampaign("filePathCompaing");
+
                     MainMenu();
                     break;
                 case 2:
@@ -583,18 +584,30 @@ namespace dnd_web_app.UI
 
         private Campaign LoadCampaign(string filePath)
         {
-            Campaign? campaign = SaveManager.LoadCampaign(filePath);
-
-            if (campaign == null)
+            try
             {
-                Console.WriteLine("Файл пуст");
+                Campaign? campaign = SaveManager.LoadCampaign(filePath);
+
+                if (campaign == null)
+                {
+                    Console.WriteLine("Файл пуст");
+                    Console.WriteLine("Был создан новый файл");
+                    Console.ReadKey();
+                    return new Campaign();
+                }
+                else
+                {
+                    return campaign;
+                }
+            }
+            catch (FileNotFoundException)
+            {
+                Console.WriteLine("Файл не найден");
+                Console.WriteLine("Был создан новый файл");
                 Console.ReadKey();
                 return new Campaign();
             }
-            else
-            {
-                return campaign;
-            }
+
         }
     }
 }
